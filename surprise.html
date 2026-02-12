@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A Little Question 💍</title>
+  <style>
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0b1020, #05060b);
+      color:#fff;
+      overflow:hidden;
+    }
+    .box{
+      width:min(900px, 92vw);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 26px 18px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      text-align:center;
+      backdrop-filter: blur(10px);
+    }
+    h1{ margin:0 0 10px; font-size: clamp(22px, 3.1vw, 34px); }
+    p{ margin: 0 0 18px; opacity:.9; font-size: clamp(14px, 2vw, 16px); }
+
+    .playground{
+      position:relative;
+      height: 280px;
+      margin-top: 12px;
+      border-radius: 18px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      background: rgba(0,0,0,0.18);
+      overflow:hidden;
+    }
+    .btn{
+      border:0;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 900;
+      cursor:pointer;
+      font-size: 16px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #yes{
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color:#07130b;
+      position:absolute;
+      left: 32%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+    }
+    #no{
+      background: linear-gradient(135deg, #ff4d6d, #ffb703);
+      color:#1a0b0f;
+      position:absolute;
+      left: 68%;
+      top: 55%;
+      transform: translate(-50%, -50%);
+      transition: left .15s ease, top .15s ease;
+    }
+    .result{
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: 700;
+      display:none;
+    }
+    .small{
+      margin-top:10px;
+      font-size: 12px;
+      opacity:.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Will you be my wife and my best friend forever — for the rest of our life? 💛</h1>
+    <p>(Choose wisely 😄)</p>
+
+    <div class="playground" id="playground">
+      <button class="btn" id="yes">Yes ❤️</button>
+      <button class="btn" id="no">No 🙈</button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="small">If you’re on mobile: try tapping “No” 😄</div>
+  </div>
+
+  <script>
+    const playground = document.getElementById("playground");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const result = document.getElementById("result");
+
+    function moveNoButton() {
+      const pad = 16;
+
+      const pg = playground.getBoundingClientRect();
+      const b = noBtn.getBoundingClientRect();
+
+      const maxX = pg.width - b.width - pad;
+      const maxY = pg.height - b.height - pad;
+
+      // random but inside playground
+      const x = Math.max(pad, Math.floor(Math.random() * maxX));
+      const y = Math.max(pad, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    // Make "No" escape on hover (desktop) and touch (mobile)
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, { passive:false });
+    noBtn.addEventListener("click", (e) => { e.preventDefault(); moveNoButton(); });
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      result.innerHTML = "Yaaay! ❤️ I love you. Happy Anniversary — and I can’t wait to meet our little miracle together 🥰";
+      // Optional: small confetti effect (simple)
+      confettiBurst();
+    });
+
+    function confettiBurst(){
+      for(let i=0;i<80;i++){
+        const s=document.createElement("span");
+        s.style.position="fixed";
+        s.style.left=(Math.random()*100)+"vw";
+        s.style.top="-10px";
+        s.style.width="8px";
+        s.style.height="12px";
+        s.style.opacity="0.9";
+        s.style.borderRadius="2px";
+        s.style.background = `hsl(${Math.random()*360}, 90%, 60%)`;
+        s.style.transform=`rotate(${Math.random()*360}deg)`;
+        s.style.zIndex="9999";
+        document.body.appendChild(s);
+
+        const fall = s.animate([
+          { transform: s.style.transform, top:"-10px", opacity:1 },
+          { transform: `rotate(${Math.random()*360}deg)`, top:"110vh", opacity:0.9 }
+        ], { duration: 1400 + Math.random()*1200, easing:"cubic-bezier(.2,.7,.2,1)" });
+
+        fall.onfinish=()=>s.remove();
+      }
+    }
+
+    // Start with a slight move so it feels alive
+    setTimeout(moveNoButton, 600);
+  </script>
+</body>
+</html>
